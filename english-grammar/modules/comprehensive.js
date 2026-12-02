@@ -1507,7 +1507,7 @@ const grammarComprehensiveData = {
     },
 
     'semi-modals': {
-        icon: '🎚️', title: 'Semi-modals (Bán Khuyết Thiếu) - Intermediate', category: 'tenses', level: 'intermediate',
+        icon: '🎚️', title: 'Semi-modals (Bán Khuyết Thiếu) - Intermediate', category: 'structures', level: 'intermediate',
         connections: ['modal-verbs', 'modal-perfect', 'used-to'],
         theory: {
             overview: 'Bán khuyết thiếu hoạt động gần giống modal: <strong>had better</strong> (tốt hơn nên – cảnh báo), <strong>would rather</strong> (thà… hơn – sở thích), <strong>need</strong> và <strong>dare</strong> dạng modal. Sau had better / would rather dùng V nguyên mẫu không to.',
