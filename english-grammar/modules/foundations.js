@@ -123,17 +123,6 @@ const grammarFoundationsData = {
                         ['Tính từ', '-ful, -ous, -able, -ive, ...: <em>useful, famous, readable, active, ...</em>'],
                         ['Trạng từ', '-ly thường là trạng từ, nhưng có ngoại lệ là tính từ: <em>friendly, lovely, lonely, lively, costly</em>. Ngược lại, có trạng từ không có -ly (<em>very, often, soon, fast, hard</em>) – xem bảng ngoại lệ bên trên']
                     ]
-                },
-                {
-                    title: '📚 Nguồn tham khảo (ngữ pháp hiện đại)',
-                    items: [
-                        ['Quirk, Greenbaum, Leech &amp; Svartvik (1985)', '<em>A Comprehensive Grammar of the English Language</em>, Longman. Chia từ loại thành nhóm mở và nhóm đóng; tách determiner và auxiliary (primary/modal verbs) khỏi tính từ và động từ thường.'],
-                        ['Biber, Johansson, Leech, Conrad &amp; Finegan (1999)', '<em>Longman Grammar of Spoken and Written English</em>, Longman. Phân biệt lexical words (noun, lexical verb, adjective, adverb) với function words (determiner, pronoun, auxiliary, preposition, coordinator, subordinator…) và inserts (thán từ).'],
-                        ['Huddleston &amp; Pullum (2002)', '<em>The Cambridge Grammar of the English Language</em>, Cambridge University Press. Tách <em>determinative</em> thành từ loại riêng và gộp pronoun vào noun, nên chỉ còn 9 nhóm.'],
-                        ['Carter &amp; McCarthy (2006)', '<em>Cambridge Grammar of English</em>, Cambridge University Press. Ngữ pháp tham khảo dựa trên corpus, có determiner và interjection là từ loại riêng.'],
-                        ['Swan (2016)', '<em>Practical English Usage</em>, 4th ed., Oxford University Press. Sách tra cứu cho người học, dùng các nhóm determiner và auxiliary verb.'],
-                        ['Ghi chú', 'Không có một danh sách "chuẩn" duy nhất. Bộ 10 từ loại trên là cách gom phổ biến khi kết hợp các sách này cho người học: lấy 8 từ loại truyền thống, tách thêm determiner và auxiliary.']
-                    ]
                 }
             ],
             mistakes: [
