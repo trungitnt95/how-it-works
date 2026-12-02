@@ -281,6 +281,24 @@
         `;
     }
 
+    // Sắp theo CEFR (A1 → C2), rồi theo thứ tự tiên quyết trong grammarTopicOrder.
+    // Bài chưa có trong danh sách đứng sau các bài cùng cấp, giữ nguyên thứ tự khai báo.
+    const topicOrderIndex = new Map(
+        (typeof grammarTopicOrder !== 'undefined' ? grammarTopicOrder : []).map((id, index) => [id, index])
+    );
+
+    function sortByLearningOrder(entries) {
+        return entries
+            .map(([id, component], position) => ({
+                entry: [id, component],
+                rank: cefr.getRank(getComponentLevel(id, component).code),
+                order: topicOrderIndex.has(id) ? topicOrderIndex.get(id) : Infinity,
+                position
+            }))
+            .sort((a, b) => a.rank - b.rank || a.order - b.order || a.position - b.position)
+            .map(item => item.entry);
+    }
+
     function renderConceptNodes() {
         if (!elements.conceptsGrid) return;
 
@@ -290,7 +308,9 @@
 
         elements.conceptsGrid.innerHTML = categories.map(category => {
             const meta = categoryMeta[category];
-            const entries = Object.entries(allComponents).filter(([, component]) => component.category === category);
+            const entries = sortByLearningOrder(
+                Object.entries(allComponents).filter(([, component]) => component.category === category)
+            );
 
             return `
                 <section class="concept-section" data-category="${category}">

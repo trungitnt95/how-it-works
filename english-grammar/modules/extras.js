@@ -556,7 +556,7 @@ const grammarExtrasData = {
     'time-prepositions-deep': {
         icon: '⏳',
         title: 'For / Since / During / While / By / Until (Giới Từ Chỉ Thời Gian) - Intermediate',
-        category: 'tenses',
+        category: 'foundations',
         level: 'intermediate',
         connections: ['present-perfect', 'past-simple', 'past-continuous', 'prepositions'],
         theory: {
