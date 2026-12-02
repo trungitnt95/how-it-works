@@ -64,24 +64,30 @@ const grammarFoundationsData = {
         level: 'beginner',
         connections: ['sentence-order', 'articles-determiners', 'adjectives-adverbs', 'gerunds-infinitives'],
         theory: {
-            overview: 'Từ loại là <strong>vai trò của từ trong câu</strong>. Xác định đúng từ loại quyết định vị trí đặt từ và dạng từ (word form) cần chọn. Một từ có thể thuộc nhiều từ loại tùy ngữ cảnh.',
+            overview: 'Từ loại (word class / part of speech) là <strong>nhóm từ có cùng hành vi ngữ pháp</strong>: đứng ở vị trí nào, biến đổi dạng ra sao, kết hợp với từ nào. Xác định đúng từ loại quyết định vị trí đặt từ và dạng từ (word form) cần chọn. Một từ có thể thuộc nhiều từ loại tùy ngữ cảnh. Trang này dùng cách chia <strong>10 từ loại</strong> của các sách ngữ pháp hiện đại: 4 nhóm <em>mở</em> (mang nghĩa chính, liên tục có từ mới) và 6 nhóm <em>đóng</em> (làm khung ngữ pháp, gần như không có từ mới).',
             tables: [
                 {
-                    title: 'Các từ loại chính',
-                    head: ['Từ loại', 'Câu hỏi gợi ý / chức năng', 'Ví dụ'],
+                    title: '10 từ loại – Nhóm mở (content words)',
+                    head: ['Từ loại', 'Chức năng / câu hỏi gợi ý', 'Ví dụ'],
                     rows: [
-                        ['Noun (danh từ)', 'Ai? Cái gì? – người, vật, ý tưởng', 'student, freedom'],
-                        ['Verb (động từ)', 'Làm gì? Trạng thái gì?', 'write (hành động), seem (trạng thái)'],
-                        ['Adjective (tính từ)', 'Như thế nào? – miêu tả danh từ', 'careful, useful'],
-                        [
-                            'Adverb (trạng từ)',
-                            'Như thế nào / đến mức nào? – miêu tả động từ, tính từ, trạng từ, cả câu',
-                            'carefully, extremely'
-                        ],
-                        ['Pronoun (đại từ)', 'thay cho danh từ đã nhắc', 'he, they, which, ...'],
-                        ['Preposition (giới từ)', 'nêu quan hệ (nơi chốn, thời gian…)', 'in, on, with, ...'],
-                        ['Conjunction (liên từ)', 'nối từ, cụm, mệnh đề', 'and, although, because, ...']
+                        ['1. Noun (danh từ)', 'Ai? Cái gì? – người, vật, nơi chốn, ý niệm', 'student, city, freedom'],
+                        ['2. Verb – lexical verb (động từ thường)', 'Làm gì? Ở trạng thái gì? – mang nghĩa chính của vị ngữ', 'write (hành động), seem (trạng thái)'],
+                        ['3. Adjective (tính từ)', 'Như thế nào? – miêu tả danh từ, đứng trước danh từ hoặc sau linking verb', 'careful, useful, tired'],
+                        ['4. Adverb (trạng từ)', 'Như thế nào / khi nào / ở đâu / đến mức nào? – bổ nghĩa động từ, tính từ, trạng từ khác hoặc cả câu', 'carefully, often, extremely, frankly']
                     ]
+                },
+                {
+                    title: '10 từ loại – Nhóm đóng (function words)',
+                    head: ['Từ loại', 'Chức năng / câu hỏi gợi ý', 'Ví dụ'],
+                    rows: [
+                        ['5. Pronoun (đại từ)', 'đứng thay cho cả một cụm danh từ', 'I, him, mine, myself, someone, who'],
+                        ['6. Determiner (hạn định từ)', 'đứng <strong>trước</strong> danh từ để xác định: cái nào, của ai, bao nhiêu (gồm cả mạo từ)', 'a/an, the, this, my, some, every, two'],
+                        ['7. Auxiliary verb (trợ động từ)', 'đi kèm động từ chính để tạo thì, thể, câu hỏi, phủ định, bị động, khả năng', 'be, have, do; can, will, must, should'],
+                        ['8. Preposition (giới từ)', 'nêu quan hệ (nơi chốn, thời gian, cách thức…) và đi trước cụm danh từ', 'in, on, with, during, despite'],
+                        ['9. Conjunction (liên từ)', '<em>coordinator</em> nối thành phần ngang hàng; <em>subordinator</em> mở mệnh đề phụ', 'and, but, or / because, although, if'],
+                        ['10. Interjection (thán từ)', 'bộc lộ cảm xúc, phản ứng; đứng tách khỏi cấu trúc câu', 'oh, wow, ouch, oops, hey']
+                    ],
+                    note: '<strong>Vì sao sách khác nói 8 hay 9 từ loại?</strong> Sách truyền thống chia <strong>8</strong> (noun, pronoun, verb, adjective, adverb, preposition, conjunction, interjection): mạo từ và <em>my/this</em> bị gộp vào tính từ, còn trợ động từ gộp vào động từ. Ngữ pháp hiện đại tách <strong>determiner</strong> ra vì nó không hành xử như tính từ (không so sánh được, không đứng sau <em>be</em>: không nói <em>*The book is the</em>), và tách <strong>auxiliary</strong> vì nó là nhóm đóng, tự đảo lên đầu câu hỏi và nhận <em>not</em> trực tiếp (<em>Can you…? / I can\'t</em>). Một số sách còn tách numeral (số từ) hoặc chia conjunction thành coordinator và subordinator. Con số khác nhau chỉ do cách gom nhóm, còn bản chất từng từ thì không đổi.'
                 },
                 {
                     title: 'Trạng từ và đuôi -ly: các ngoại lệ',
@@ -104,8 +110,8 @@ const grammarFoundationsData = {
                 ],
                 [
                     'Content words vs function words',
-                    'danh/động/tính/trạng từ mang nghĩa chính; giới từ, mạo từ, trợ động từ làm khung ngữ pháp',
-                    ''
+                    '4 nhóm mở (noun, lexical verb, adjective, adverb) mang nghĩa chính và thường được nhấn khi nói; 6 nhóm đóng (pronoun, determiner, auxiliary, preposition, conjunction, interjection) làm khung ngữ pháp và thường đọc lướt',
+                    'I <strong>bought</strong> a <strong>new car</strong> in <strong>May</strong>.'
                 ],
                 ['Học theo gia đình từ', 'học cả họ từ để không sai từ loại', 'decide – decision – decisive – decisively']
             ],
@@ -116,6 +122,17 @@ const grammarFoundationsData = {
                         ['Danh từ', '-tion, -ment, -ness, -ity, ...: <em>information, movement, kindness, ability, ...</em>'],
                         ['Tính từ', '-ful, -ous, -able, -ive, ...: <em>useful, famous, readable, active, ...</em>'],
                         ['Trạng từ', '-ly thường là trạng từ, nhưng có ngoại lệ là tính từ: <em>friendly, lovely, lonely, lively, costly</em>. Ngược lại, có trạng từ không có -ly (<em>very, often, soon, fast, hard</em>) – xem bảng ngoại lệ bên trên']
+                    ]
+                },
+                {
+                    title: '📚 Nguồn tham khảo (ngữ pháp hiện đại)',
+                    items: [
+                        ['Quirk, Greenbaum, Leech &amp; Svartvik (1985)', '<em>A Comprehensive Grammar of the English Language</em>, Longman. Chia từ loại thành nhóm mở và nhóm đóng; tách determiner và auxiliary (primary/modal verbs) khỏi tính từ và động từ thường.'],
+                        ['Biber, Johansson, Leech, Conrad &amp; Finegan (1999)', '<em>Longman Grammar of Spoken and Written English</em>, Longman. Phân biệt lexical words (noun, lexical verb, adjective, adverb) với function words (determiner, pronoun, auxiliary, preposition, coordinator, subordinator…) và inserts (thán từ).'],
+                        ['Huddleston &amp; Pullum (2002)', '<em>The Cambridge Grammar of the English Language</em>, Cambridge University Press. Tách <em>determinative</em> thành từ loại riêng và gộp pronoun vào noun, nên chỉ còn 9 nhóm.'],
+                        ['Carter &amp; McCarthy (2006)', '<em>Cambridge Grammar of English</em>, Cambridge University Press. Ngữ pháp tham khảo dựa trên corpus, có determiner và interjection là từ loại riêng.'],
+                        ['Swan (2016)', '<em>Practical English Usage</em>, 4th ed., Oxford University Press. Sách tra cứu cho người học, dùng các nhóm determiner và auxiliary verb.'],
+                        ['Ghi chú', 'Không có một danh sách "chuẩn" duy nhất. Bộ 10 từ loại trên là cách gom phổ biến khi kết hợp các sách này cho người học: lấy 8 từ loại truyền thống, tách thêm determiner và auxiliary.']
                     ]
                 }
             ],
