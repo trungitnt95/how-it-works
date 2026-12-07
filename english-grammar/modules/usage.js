@@ -793,21 +793,20 @@ Object.assign(grammarUsageDeepDiveData, {
         ]
     },
     'verbs-overview': {
-        category: 'foundations', cefr: 'A1', title: 'Verb System',
+        category: 'foundations', cefr: 'A2', title: 'Verb System',
         uses: [
             'Main verbs mang nghĩa hành động/trạng thái chính.',
-            'Auxiliary verbs tạo tense, aspect, voice, question, negative.',
-            'Transitive verbs cần object.',
-            'Intransitive verbs tự đủ nghĩa.',
-            'Linking verbs nối subject với complement.',
-            'Ditransitive verbs nhận indirect và direct object.'
+            'Auxiliary verbs (be, do, have) tạo tense, aspect, voice, question, negative.',
+            'Modal verbs + V1 thêm ý khả năng, bắt buộc, lời khuyên.',
+            'V2 cho quá khứ đơn; V3 sau have (hoàn thành) và be (bị động).',
+            'Mỗi mệnh đề có một động từ được chia; động từ khác ở dạng to V / V-ing.'
         ],
         avoid: [
-            'Không dùng adverb sau linking verbs nếu cần adjective.',
-            'Không bỏ object của transitive verb khi nghĩa chưa đủ.',
-            'Không dùng auxiliary như main verb nếu không hiểu chức năng.'
+            'Không thêm -s sau modal: She can swims.',
+            'Không chia động từ chính sau does/did: He doesn\'t works.',
+            'Không dùng V2 sau have: I have went.'
         ],
-        compare: ['She looks carefully = cô ấy nhìn cẩn thận; She looks careful = cô ấy trông cẩn thận.']
+        compare: ['She has a car (has là main verb) / She has left (has là auxiliary).']
     },
     'nouns-plurals': {
         category: 'foundations', cefr: 'A1', title: 'Nouns & Plurals',
