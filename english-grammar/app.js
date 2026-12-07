@@ -17,7 +17,8 @@
         exerciseIndex: 0,
         exerciseScore: 0,
         exerciseAnswers: [],
-        exerciseAnswered: false
+        exerciseAnswered: false,
+        exerciseView: 0
     };
 
     const allComponents = {
@@ -74,6 +75,7 @@
         resultMessage: el('resultMessage'),
         resultExplanation: el('resultExplanation'),
         nextQuestion: el('nextQuestion'),
+        prevQuestion: el('prevQuestion'),
         exerciseSummary: el('exerciseSummary'),
         summaryTitle: el('summaryTitle'),
         summaryScore: el('summaryScore'),
@@ -742,6 +744,7 @@
         state.exerciseIndex = 0;
         state.exerciseScore = 0;
         state.exerciseAnswers = [];
+        state.exerciseView = 0;
 
         elements.exerciseSetup.hidden = true;
         elements.exerciseSummary.hidden = true;
@@ -749,21 +752,38 @@
         showQuestion();
     }
 
+    // exerciseIndex = câu đang làm dở; exerciseView = câu đang hiển thị.
+    // exerciseView < exerciseIndex nghĩa là đang xem lại câu đã trả lời (chỉ đọc, không chọn lại).
+    // exerciseAnswers[i] luôn ứng với exerciseQuestions[i] vì phải trả lời xong mới sang câu sau.
+    function isReviewing() {
+        return state.exerciseView < state.exerciseIndex;
+    }
+
     function showQuestion() {
-        const question = state.exerciseQuestions[state.exerciseIndex];
+        state.exerciseView = state.exerciseIndex;
+        renderExerciseView();
+    }
+
+    function renderExerciseView() {
+        const viewIndex = state.exerciseView;
+        const question = state.exerciseQuestions[viewIndex];
         if (!question) {
             showExerciseSummary();
             return;
         }
 
-        state.exerciseAnswered = false;
+        const answer = state.exerciseAnswers[viewIndex];
+        state.exerciseAnswered = Boolean(answer);
         elements.exerciseResult.hidden = true;
-        if (elements.exerciseHint) elements.exerciseHint.hidden = false;
+        if (elements.exerciseHint) elements.exerciseHint.hidden = Boolean(answer);
+        if (elements.prevQuestion) elements.prevQuestion.hidden = viewIndex === 0;
 
         const total = state.exerciseQuestions.length;
-        const current = state.exerciseIndex + 1;
-        elements.exerciseProgress.textContent = `Câu ${current}/${total}`;
-        elements.exerciseProgressFill.style.width = `${(current / total) * 100}%`;
+        const current = viewIndex + 1;
+        elements.exerciseProgress.textContent = isReviewing()
+            ? `Câu ${current}/${total} · đang xem lại`
+            : `Câu ${current}/${total}`;
+        elements.exerciseProgressFill.style.width = `${(Math.max(current, state.exerciseIndex + 1) / total) * 100}%`;
         elements.exerciseScoreLive.textContent = `✅ ${state.exerciseScore} · ❌ ${state.exerciseAnswers.length - state.exerciseScore}`;
 
         const mastery = progress ? progress.masteryOf(question) : 0;
@@ -783,13 +803,18 @@
             </button>
         `).join('');
 
+        if (answer) {
+            renderAnswerResult(question, answer.selectedIndex);
+            return;
+        }
+
         elements.exerciseOptions.querySelectorAll('.exercise-option').forEach(btn => {
             btn.addEventListener('click', () => selectAnswer(Number(btn.dataset.index)));
         });
     }
 
     function selectAnswer(selectedIndex) {
-        if (state.exerciseAnswered) return;
+        if (state.exerciseAnswered || isReviewing()) return;
 
         const question = state.exerciseQuestions[state.exerciseIndex];
         const isCorrect = selectedIndex === question.correct;
@@ -800,10 +825,19 @@
         state.exerciseAnswers.push({
             question,
             selected: question.options[selectedIndex],
+            selectedIndex,
             isCorrect
         });
 
         if (progress) progress.recordAnswer(question, isCorrect);
+
+        elements.exerciseScoreLive.textContent = `✅ ${state.exerciseScore} · ❌ ${state.exerciseAnswers.length - state.exerciseScore}`;
+        renderAnswerResult(question, selectedIndex);
+    }
+
+    // Tô đúng/sai và hiện giải thích; dùng cho cả lúc vừa trả lời lẫn lúc xem lại.
+    function renderAnswerResult(question, selectedIndex) {
+        const isCorrect = selectedIndex === question.correct;
 
         elements.exerciseOptions.querySelectorAll('.exercise-option').forEach((btn, index) => {
             btn.disabled = true;
@@ -832,13 +866,28 @@
             });
         }
 
-        elements.nextQuestion.textContent = state.exerciseIndex >= state.exerciseQuestions.length - 1
-            ? 'Xem kết quả →'
-            : 'Câu tiếp theo →';
+        const isLast = state.exerciseView >= state.exerciseQuestions.length - 1;
+        elements.nextQuestion.textContent = isReviewing()
+            ? (state.exerciseView + 1 === state.exerciseIndex && !state.exerciseAnswers[state.exerciseIndex]
+                ? 'Về câu đang làm →'
+                : 'Câu tiếp theo →')
+            : (isLast ? 'Xem kết quả →' : 'Câu tiếp theo →');
         elements.nextQuestion.focus();
     }
 
+    function showPreviousQuestion() {
+        if (state.exerciseView <= 0) return;
+        state.exerciseView -= 1;
+        renderExerciseView();
+    }
+
     function showNextQuestion() {
+        if (isReviewing()) {
+            state.exerciseView += 1;
+            renderExerciseView();
+            return;
+        }
+
         state.exerciseIndex += 1;
 
         if (state.exerciseIndex >= state.exerciseQuestions.length) {
@@ -932,6 +981,7 @@
 
         elements.startExerciseBtn.addEventListener('click', () => startExercise());
         elements.nextQuestion.addEventListener('click', showNextQuestion);
+        if (elements.prevQuestion) elements.prevQuestion.addEventListener('click', showPreviousQuestion);
 
         elements.restartExercise.addEventListener('click', () => {
             elements.exerciseSummary.hidden = true;
@@ -1317,9 +1367,15 @@
                 return;
             }
 
-            if (event.key === 'Enter' && !elements.exerciseResult.hidden) {
+            if ((event.key === 'Enter' || event.key === 'ArrowRight') && !elements.exerciseResult.hidden && !elements.exerciseRunner.hidden) {
                 event.preventDefault();
                 showNextQuestion();
+                return;
+            }
+
+            if (event.key === 'ArrowLeft' && !elements.exerciseRunner.hidden && state.exerciseView > 0) {
+                event.preventDefault();
+                showPreviousQuestion();
             }
         });
     }
