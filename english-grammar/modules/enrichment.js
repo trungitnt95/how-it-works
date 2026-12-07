@@ -5,70 +5,59 @@ const grammarSupplementsData = {
         title: 'Verbs (Động Từ) - Beginner',
         category: 'foundations',
         level: 'beginner',
-        connections: ['parts-of-speech', 'sentence-order', 'subject-verb-agreement', 'gerunds-infinitives'],
+        connections: ['parts-of-speech', 'auxiliary-system', 'verb-types-transitivity', 'subject-verb-agreement', 'gerunds-infinitives'],
         theory: {
-            overview: 'Động từ là lõi của câu. Theo cách kết hợp trong câu, có ba nhóm chính: <strong>transitive</strong> (cần tân ngữ; <em>ditransitive</em> là kiểu transitive nhận hai tân ngữ), <strong>intransitive</strong> (tự đủ nghĩa) và <strong>linking</strong> (nối chủ ngữ với bổ ngữ). Ngoài ra còn một cách phân loại khác, theo nghĩa: <strong>stative</strong> (trạng thái, như <em>know, own</em>) và <strong>dynamic</strong> (hành động).',
+            overview: 'Động từ là lõi của câu: mỗi mệnh đề cần ít nhất một động từ <strong>được chia</strong>. Bài này là "bản đồ" về động từ: động từ có <strong>vai trò</strong> gì (main, auxiliary, modal), có những <strong>dạng</strong> nào (V1, V-s, V2, V3, V-ing) và khi nào nó <strong>được chia</strong> hay <strong>không chia</strong>. Cách động từ kết hợp với tân ngữ / bổ ngữ (transitive, intransitive, linking…) học tiếp ở bài <em>Verb Types &amp; Transitivity</em> (B1).',
             formula: [
-                {
-                    label: 'Nội động từ',
-                    pattern: 'S + V',
-                    example: 'The baby cried.'
-                },
-                {
-                    label: 'Ngoại động từ',
-                    pattern: 'S + V + O',
-                    example: 'She opened the window.'
-                },
-                {
-                    label: 'Động từ nối',
-                    pattern: 'S + linking verb + complement',
-                    example: 'The soup tastes good.'
-                },
-                {
-                    label: 'Hai tân ngữ',
-                    pattern: 'S + V + IO + DO',
-                    example: 'They gave me a gift.'
-                }
+                { label: 'Main verb', pattern: 'S + V', example: 'She works here.' },
+                { label: 'Auxiliary + main verb', pattern: 'S + be/do/have + V', example: 'She is working. / Does she work? / She has worked.' },
+                { label: 'Modal + main verb', pattern: 'S + modal + V1', example: 'She can work from home.' }
             ],
             tables: [
                 {
-                    head: ['Nhóm', 'Đặc điểm', 'Ví dụ'],
+                    title: 'Ba vai trò của động từ',
+                    head: ['Vai trò', 'Làm gì', 'Ví dụ'],
                     rows: [
-                        ['Transitive (ngoại động từ)', 'cần tân ngữ để đủ nghĩa', '<em>build a house, write an email</em>'],
-                        ['Intransitive (nội động từ)', 'tự đủ nghĩa', '<em>arrive, sleep, smile, ... – He arrived late.</em>'],
-                        [
-                            'Linking (động từ nối)',
-                            'đi với tính từ hoặc danh từ làm bổ ngữ',
-                            '<em>be, seem, become, look, feel, ... – She became a doctor.</em>'
-                        ],
-                        [
-                            'Ditransitive (kiểu con của transitive)',
-                            'hai tân ngữ: gián tiếp (người nhận) + trực tiếp',
-                            '<em>give, send, tell – They gave me (IO) a gift (DO).</em>'
-                        ]
+                        ['Main verb (động từ chính)', 'mang nghĩa chính: hành động hoặc trạng thái', '<em>She <b>plays</b> the piano. / I <b>know</b> him.</em>'],
+                        ['Auxiliary (trợ động từ): be, do, have', 'đi trước động từ chính để tạo thì, phủ định, câu hỏi, bị động', '<em>He <b>is</b> sleeping. / I <b>don\'t</b> know. / It <b>was</b> built.</em>'],
+                        ['Modal: can, must, should, will…', 'thêm ý khả năng, bắt buộc, lời khuyên; luôn + V1, không thêm -s', '<em>She <b>can</b> swim. (không phải can swims)</em>']
+                    ],
+                    note: '<em>be, do, have</em> có thể là trợ động từ hoặc động từ chính: <em>She <b>has</b> a car</em> (chính) / <em>She <b>has</b> left</em> (trợ).'
+                },
+                {
+                    title: 'Năm dạng của động từ',
+                    head: ['Dạng', 'Có quy tắc (work)', 'Bất quy tắc (go)', 'Dùng khi'],
+                    rows: [
+                        ['V1 – nguyên mẫu', 'work', 'go', 'hiện tại đơn (I/you/we/they), sau modal, sau to'],
+                        ['V-s – ngôi 3 số ít', 'works', 'goes', 'hiện tại đơn với he/she/it'],
+                        ['V2 – quá khứ', 'worked', 'went', 'quá khứ đơn'],
+                        ['V3 – quá khứ phân từ', 'worked', 'gone', 'sau have (hoàn thành), sau be (bị động)'],
+                        ['V-ing', 'working', 'going', 'sau be (tiếp diễn), làm danh từ (gerund)']
+                    ],
+                    note: 'Động từ có quy tắc: V2 = V3 = V + <em>-ed</em>. Động từ bất quy tắc (go – went – gone, eat – ate – eaten…) phải học thuộc.'
+                },
+                {
+                    title: 'Chia và không chia (finite / non-finite)',
+                    head: ['Loại', 'Đặc điểm', 'Ví dụ'],
+                    rows: [
+                        ['Finite (được chia)', 'đổi theo thì và chủ ngữ; làm động từ chính của mệnh đề', '<em>She <b>works</b>. / They <b>worked</b>.</em>'],
+                        ['Non-finite (không chia)', 'to V, V-ing, V3 đứng sau động từ khác hoặc làm danh từ, tính từ; không đổi theo chủ ngữ', '<em>I want <b>to work</b>. / <b>Working</b> late is tiring.</em>']
                     ]
                 }
             ],
             uses: [
-                ['Stative vs dynamic', 'phân loại theo nghĩa, khác trục với transitive / intransitive / linking; stative thường không dùng tiếp diễn', 'I know the answer. (stative) / I am running. (dynamic)'],
-                ['Vừa transitive vừa intransitive', 'tùy ngữ cảnh', 'She opened the door. / The door opened. (open, change, move)'],
-                [
-                    'Main verb vs auxiliary',
-                    'trợ động từ be, do, have và modal tạo thì, phủ định, nghi vấn, bị động – không phải lúc nào cũng mang nghĩa chính',
-                    'She has finished. / Does he know?'
-                ]
-            ],
-            compare: [
-                [
-                    'She looks careful vs She looks carefully',
-                    'trông cẩn thận – nhìn cẩn thận: <em>look</em> là linking verb (+ tính từ) khi nghĩa "trông có vẻ"; là action verb (+ trạng từ) khi nghĩa "nhìn"'
-                ]
+                ['Mỗi mệnh đề một động từ được chia', 'động từ thứ hai thường ở dạng to V hoặc V-ing', 'She wants to leave. (không phải She wants leaves)'],
+                ['Chỉ động từ đầu tiên được chia', 'trong chuỗi trợ động từ + động từ chính, chỉ từ đầu tiên đổi theo chủ ngữ và thì', 'He has been working. / Does she work?'],
+                ['Phân loại theo cách kết hợp', 'transitive, intransitive, linking, ditransitive… xem bài Verb Types & Transitivity (B1)', 'She opened the door. / The door opened.'],
+                ['Phân loại theo nghĩa', 'stative (trạng thái) thường không dùng tiếp diễn; xem bài Stative Verbs', 'I know the answer. (không phải I am knowing)']
             ],
             mistakes: [
-                ['The idea sounds well.', 'The idea sounds good.', 'Sau linking verb cần tính từ, không dùng trạng từ.'],
-                ['She opened.', 'She opened the window.', 'Không bỏ tân ngữ của ngoại động từ khi nghĩa chưa đủ.']
+                ['She can swims.', 'She can swim.', 'Sau modal luôn dùng V1, không thêm -s.'],
+                ['He doesn\'t works.', 'He doesn\'t work.', 'Trợ động từ does đã chia theo ngôi, động từ chính về V1.'],
+                ['I have went there.', 'I have gone there.', 'Sau have dùng V3, không dùng V2.'],
+                ['She want to go.', 'She wants to go.', 'Động từ được chia phải hợp với chủ ngữ she.']
             ],
-            tip: 'Học động từ mới kèm nhóm của nó và nó đi với tân ngữ / giới từ / bổ ngữ nào. Câu nghe thiếu "đối tượng bị tác động" → kiểm tra xem có phải transitive verb đang thiếu tân ngữ.'
+            tip: 'Khi gặp động từ mới, học luôn 3 dạng V1 – V2 – V3. Khi viết câu, tìm động từ <b>được chia</b> trước: nó phải hợp với chủ ngữ và thì; các động từ khác giữ dạng V1, to V, V-ing hoặc V3.'
         }
     },
     'nouns-plurals': {
@@ -2069,6 +2058,31 @@ const grammarPracticeData = {
         ]
     },
     'verbs-overview': {
+        source: 'Tổng hợp theo phần VERBS trong sách Mai Lan Hương.',
+        sections: [
+            {
+                title: 'Chọn dạng đúng của động từ',
+                instruction: 'Điền dạng đúng của động từ trong ngoặc (V1, V-s, V2, V3 hoặc V-ing).',
+                questions: [
+                    'She ___ (work) in a bank.',
+                    'He can ___ (speak) three languages.',
+                    'They ___ (go) to Da Lat last summer.',
+                    'I have never ___ (eat) sushi.',
+                    'Look! The children ___ (play) in the rain. (are ___)',
+                    "My brother doesn't ___ (like) coffee.",
+                    'The house was ___ (build) in 1990.',
+                    'I want ___ (learn) English.'
+                ],
+                answers: ['works', 'speak', 'went', 'eaten', 'playing', 'like', 'built', 'to learn']
+            }
+        ],
+        checkpoint: [
+            'Phân biệt main verb, auxiliary và modal trong câu.',
+            'Nhớ V1 – V2 – V3 của động từ bất quy tắc thường gặp.',
+            'Mỗi mệnh đề chỉ có một động từ được chia; động từ sau giữ dạng to V, V-ing hoặc V1.'
+        ]
+    },
+    'verb-types-transitivity': {
         source: 'Tổng hợp theo phần VERBS trong sách Mai Lan Hương.',
         sections: [
             {
