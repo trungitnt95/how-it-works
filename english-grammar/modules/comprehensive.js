@@ -1089,6 +1089,14 @@ const grammarComprehensiveData = {
             ],
             advanced: [
                 'Trong ngữ pháp học thuật, transitivity còn phản ánh cách mệnh đề mã hóa người tham gia và trách nhiệm: <em>The glass broke</em> (không nêu ai) vs <em>She broke the glass</em> (nêu người chịu trách nhiệm).'
+            ],
+            compare: [
+                ['She looks careful vs She looks carefully', 'trông cẩn thận – nhìn cẩn thận: <em>look</em> là linking verb (+ tính từ) khi nghĩa "trông có vẻ"; là động từ thường (+ trạng từ) khi nghĩa "nhìn"']
+            ],
+            mistakes: [
+                ['The idea sounds well.', 'The idea sounds good.', 'Sau linking verb cần tính từ, không dùng trạng từ.'],
+                ['She opened.', 'She opened the window.', 'Không bỏ tân ngữ của ngoại động từ khi nghĩa chưa đủ.'],
+                ['We discussed about the plan.', 'We discussed the plan.', '<em>discuss</em> là ngoại động từ, tân ngữ đi thẳng sau, không cần giới từ.']
             ]
         }
     },
