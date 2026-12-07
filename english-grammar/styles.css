@@ -1812,3 +1812,7 @@ a.header-btn { display: inline-flex; align-items: center; text-decoration: none;
 /* Ẩn tiêu đề trang trong thanh header cố định để đỡ chiếm không gian */
 header h1 { display: none !important; }
 .grammar-theory .formula-pattern .nb { white-space: nowrap; }
+
+/* Nút xem lại câu trước trong bài tập */
+.exercise-nav { display: flex; justify-content: flex-start; margin-top: 0.75rem; }
+.exercise-nav:has(> [hidden]:only-child) { display: none; }
