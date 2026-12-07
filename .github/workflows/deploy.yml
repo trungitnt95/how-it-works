@@ -33,5 +33,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - id: deployment
+      # The artifact list API can lag a moment behind the upload, so deploy-pages
+      # sometimes reports "No artifacts named github-pages". Wait, then retry once.
+      - run: sleep 15
+      - id: deploy_try
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - if: steps.deploy_try.outcome == 'failure'
+        run: sleep 30
+      - id: deploy_retry
+        if: steps.deploy_try.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - id: deployment
+        run: echo "page_url=${{ steps.deploy_try.outputs.page_url || steps.deploy_retry.outputs.page_url }}" >> "$GITHUB_OUTPUT"
