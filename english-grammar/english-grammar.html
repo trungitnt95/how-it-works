@@ -70,6 +70,7 @@
         </div>
         <div class="header-right">
             <button class="header-btn" id="changeLevelBtn">⚙️</button>
+            <button class="header-btn" id="roadmapBtn" title="Lộ trình ngữ pháp A1–C2, nối với các chủ điểm lý thuyết" aria-label="Lộ trình CEFR">🗺️<span class="header-btn-label">&nbsp;Lộ trình CEFR</span></button>
             <button class="header-btn" id="startTourBtn">🎓 Hướng dẫn</button>
             <button class="header-btn" id="exerciseBtn">📝 Bài tập</button>
             <a class="header-btn" id="examplesLink" href="examples.html" title="Bảng tổng hợp câu ví dụ trong tab Bài tập của mọi chủ điểm" aria-label="Câu ví dụ">📖<span class="header-btn-label">&nbsp;Câu ví dụ</span></a>
@@ -93,6 +94,19 @@
                     <button id="tourNext" class="tour-btn primary">Tiếp theo →</button>
                     <button id="tourSkip" class="tour-btn skip">Bỏ qua</button>
                 </div>
+            </div>
+        </div>
+
+        <div class="modal roadmap-modal" id="roadmapModal" role="dialog" aria-modal="true" aria-labelledby="roadmapTitle">
+            <div class="modal-content roadmap-content">
+                <button class="modal-close" id="closeRoadmap" aria-label="Đóng lộ trình">×</button>
+                <div class="roadmap-top">
+                    <h2 id="roadmapTitle">🗺️ Lộ Trình Ngữ Pháp CEFR</h2>
+                    <input type="search" id="roadmapSearch" placeholder="Tìm: past perfect, câu điều kiện..." aria-label="Tìm trong lộ trình">
+                    <div class="roadmap-chips" id="roadmapLevels" role="group" aria-label="Cấp độ"></div>
+                    <div class="roadmap-chips" id="roadmapCoverage" role="group" aria-label="Tình trạng bài học"></div>
+                </div>
+                <div class="roadmap-body" id="roadmapBody"></div>
             </div>
         </div>
 
@@ -402,6 +416,8 @@
     <script src="modules/theory.js"></script>
     <script src="modules/cefr.js"></script>
     <script src="modules/topic-order.js"></script>
+    <script src="modules/cefr-roadmap.js"></script>
+    <script src="modules/cefr-roadmap-popup.js"></script>
     <script src="modules/irregular-verbs.js"></script>
     <script src="modules/tour.js"></script>
     <script src="modules/vi-translate.js"></script>

@@ -21,123 +21,17 @@
         mem: 'B2'
     };
 
+    // Cấp đặt tay, thắng cấp suy ra từ lộ trình ở lessonLevels(): bài không nằm trong lộ trình
+    // và bài tổng quan có cấp được chọn chủ ý (verbs-overview, near-future).
     const COMPONENT_OVERRIDES = {
-        'sentence-order': 'A1',
-        'parts-of-speech': 'A1',
-        'articles-determiners': 'A1',
-        'pronouns-possessives': 'A1',
-        'present-simple': 'A1',
-        'yes-no-questions': 'A1',
-        'wh-questions': 'A1',
-        'ipa-overview': 'A1',
-        'existential-there': 'A1',
-        'dummy-it': 'A2',
-        'adjectives-adverbs': 'A2',
-        'sentence-types': 'A2',
-        'present-continuous': 'A2',
-        'past-simple': 'A2',
-        'future-simple': 'A2',
-        'question-forms': 'A2',
-        'prepositions': 'A2',
-        'countable-uncountable': 'A2',
-        'quantifiers': 'A2',
-        'quantifiers-deep': 'A2',
-        'demonstratives-deep': 'A2',
-        'have-got': 'A1',
-        'will-vs-going-to': 'A2',
-        'apostrophe-rules': 'A2',
-        'numbers-dates': 'A2',
-        'punctuation-capitalization': 'A2',
-        'subject-verb-agreement': 'B1',
-        'comparisons': 'B1',
-        'conjunctions': 'B1',
-        'concession-contrast': 'B1',
-        'modal-verbs': 'B1',
-        'present-perfect': 'B1',
-        'past-continuous': 'B1',
-        'present-perfect-continuous': 'B1',
-        'tag-questions': 'B1',
-        'discourse-markers': 'B1',
-        'used-to': 'B1',
-        'stative-verbs': 'B1',
-        'direct-indirect-objects': 'B1',
-        'phrasal-prepositions': 'B1',
-        'prepositional-phrases': 'B1',
-        'indefinite-pronouns': 'B1',
-        'compound-nouns-possessives': 'B1',
-        'reflexive-reciprocal': 'B1',
-        'word-formation': 'B1',
-        'word-stress': 'B1',
-        'auxiliary-system': 'A1',
-        'sentence-patterns-complements': 'A1',
-        'infinitive-purposes': 'A2',
-        'verb-types-transitivity': 'B1',
-        'subject-complement-object-complement': 'B1',
-        'adjective-complements': 'B1',
-        'adverb-types-position': 'B1',
-        'preposition-system': 'B1',
-        'participle-adjectives': 'B1',
-        'countable-vs-uncountable': 'A2',
-        'relative-clauses': 'B2',
-        'reported-speech': 'B2',
-        'passive-voice': 'B2',
-        'noun-clauses': 'B2',
-        'conditionals': 'B2',
-        'gerunds-infinitives': 'B2',
-        'past-perfect': 'B2',
-        'past-perfect-continuous': 'B2',
-        'future-continuous': 'B2',
-        'future-perfect': 'B2',
-        'embedded-questions': 'B2',
-        'negation-patterns': 'B2',
-        'distributives': 'B2',
-        'adjective-order': 'B2',
-        'time-prepositions-deep': 'B1',
+        'verbs-overview': 'A2',
         'near-future': 'A2',
-        'relative-pronouns-adverbs': 'B1',
-        'semi-modals': 'B2',
-        'fragments-runons': 'B2',
+        'ipa-overview': 'A1',
+        'word-stress': 'B1',
+        'countable-vs-uncountable': 'A2',
         'sentence-stress': 'B2',
         'intonation-patterns': 'B2',
-        'do-emphasis': 'B2',
-        'causatives': 'B2',
-        'comparative-correlatives': 'B2',
-        'wish-if-only': 'C1',
-        'inversion': 'C1',
-        'participle-clauses': 'C1',
-        'parallel-structure': 'C1',
-        'sequence-of-tenses': 'C1',
-        'narrative-present': 'C1',
-        'hedges-boosters': 'C1',
-        'politeness-indirectness': 'C1',
-        'substitution-ellipsis': 'C1',
-        'information-flow': 'C1',
-        'modal-perfect': 'C1',
-        'academic-style-grammar': 'C1',
-        'connected-speech': 'C1',
-        'reduced-relatives': 'C1',
-        'reducing-adverbial-clauses': 'C1',
-        'subjunctive': 'C1',
-        'anaphoric-reference': 'C1',
-        'apposition': 'C1',
-        'gender-neutral-grammar': 'C1',
-        'cleft-sentences': 'C1',
-        'determiner-system': 'C2',
-        'advanced-article-system': 'C2',
-        'noun-phrase-architecture': 'C2',
-        'adverb-placement-focus': 'C2',
-        'advanced-adverbial-clauses': 'C2',
-        'noun-complement-clauses': 'C2',
-        'advanced-relative-clauses': 'C2',
-        'verb-complementation': 'C2',
-        'clause-system': 'C2',
-        'advanced-agreement': 'C2',
-        'spoken-grammar': 'C2',
-        'semantic-prosody': 'C2',
-        'complex-inversion': 'C2',
-        'archaisms-modern-grammar': 'C2',
-        'grammar-registers': 'C2',
-        'fronting': 'C2'
+        'connected-speech': 'C1'
     };
 
     const TITLE_OVERRIDES = {
@@ -162,6 +56,31 @@
         { pattern: /(present continuous|past simple|future simple|question forms?|prepositions?|adjectives?|adverbs?|there is|there are|dummy it|spelling|numbers|dates|capitalization|apostrophe|will vs be going to)/, level: 'A2' },
         { pattern: /(sentence order|parts of speech|articles?|pronouns?|yes\/no questions?|wh-questions|have got|ipa overview|be verb|basic)/, level: 'A1' }
     ];
+
+    // Cấp của mỗi bài suy ra từ cefr-roadmap.js (nạp cùng trang). Một bài có thể gắn với nhiều điểm:
+    // ưu tiên điểm trùng id với bài, rồi tới điểm mà bài dạy trọn vẹn và là bài chính, rồi tới bài phụ, rồi tới điểm chỉ chiếm một đoạn
+    // của bài, cuối cùng là điểm mới được nhắc một phần. Trong cùng mức ưu tiên lấy cấp thấp nhất.
+    let lessonLevelCache = null;
+
+    function lessonLevels() {
+        if (lessonLevelCache) return lessonLevelCache;
+        if (!global.englishGrammarRoadmap) return {};
+
+        const best = {};
+        global.englishGrammarRoadmap.forEach(point => point.lessons.forEach((lesson, index) => {
+            const priority = lesson.id === point.id && !lesson.anchor ? 0
+                : point.coverage === 'partial' ? 4 : lesson.anchor ? 3 : index > 0 ? 2 : 1;
+            const score = priority * 10 + CEFR_ORDER.indexOf(point.level);
+            if (!(lesson.id in best) || score < best[lesson.id]) best[lesson.id] = score;
+        }));
+        lessonLevelCache = Object.fromEntries(
+            Object.entries(best).map(([id, score]) => [id, CEFR_ORDER[score % 10]]));
+        return lessonLevelCache;
+    }
+
+    function knownLevel(id) {
+        return COMPONENT_OVERRIDES[id] || lessonLevels()[id];
+    }
 
     function normalizeText(text) {
         return String(text || '')
@@ -196,8 +115,8 @@
         const normalizedTitle = normalizeText(title);
         const normalizedId = normalizeText(fallbackId).replace(/ /g, '-');
 
-        if (normalizedId && COMPONENT_OVERRIDES[normalizedId]) {
-            return getMeta(COMPONENT_OVERRIDES[normalizedId]);
+        if (normalizedId && knownLevel(normalizedId)) {
+            return getMeta(knownLevel(normalizedId));
         }
 
         if (TITLE_OVERRIDES[normalizedTitle]) {
@@ -215,8 +134,8 @@
 
     function resolveComponent(id, component) {
         const normalizedId = normalizeText(id).replace(/ /g, '-');
-        if (COMPONENT_OVERRIDES[normalizedId]) {
-            return getMeta(COMPONENT_OVERRIDES[normalizedId]);
+        if (knownLevel(normalizedId)) {
+            return getMeta(knownLevel(normalizedId));
         }
 
         if (component && component.cefr) {
