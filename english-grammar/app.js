@@ -21,7 +21,7 @@
         exerciseView: 0
     };
 
-    const allComponents = {
+    const allComponents = withoutLevelSuffix({
         ...grammarFoundationsData,
         ...grammarTensesData,
         ...grammarPronunciationData,
@@ -31,7 +31,15 @@
         ...grammarSupplementsData,
         ...(typeof grammarExtrasData !== 'undefined' ? grammarExtrasData : {}),
         ...(typeof grammarComprehensiveData !== 'undefined' ? grammarComprehensiveData : {})
-    };
+    });
+
+    // Tên gốc có đuôi "- Beginner/Intermediate/Advanced", mâu thuẫn với nhãn CEFR nên bỏ khi hiển thị.
+    function withoutLevelSuffix(components) {
+        return Object.fromEntries(Object.entries(components).map(([id, component]) => [
+            id,
+            { ...component, title: component.title.replace(/\s+-\s+(Beginner|Intermediate|Advanced)$/, '') }
+        ]));
+    }
 
     // Thứ tự hiển thị và tiêu đề của từng nhóm chủ điểm trong lưới học.
     const categoryMeta = {
@@ -1337,11 +1345,56 @@
         }
     }
 
+    // ==================== LỘ TRÌNH CEFR ====================
+    let roadmap = null;
+
+    function initRoadmap() {
+        const modal = el('roadmapModal');
+        if (!modal || !window.englishGrammarRoadmap || !window.createCefrRoadmapPopup) return;
+
+        roadmap = window.createCefrRoadmapPopup({
+            modal,
+            points: window.englishGrammarRoadmap,
+            components: allComponents,
+            cefr,
+            escapeHtml,
+            normalizeText,
+            isLearned: id => Boolean(progress && progress.isLearned(id)),
+            getCurrentLevel: () => state.currentLevel,
+            openLesson(id, anchor) {
+                activateComponent(id, { scrollIntoView: true });
+                if (anchor) scrollPanelTo(anchor);
+            }
+        });
+        el('roadmapBtn').addEventListener('click', roadmap.open);
+    }
+
+    // Cuộn panel tới đoạn lý thuyết cần tìm và tô sáng: ưu tiên đoạn mở đầu bằng chuỗi đó,
+    // không có thì lấy đoạn ngắn nhất chứa nó.
+    function scrollPanelTo(text) {
+        const wanted = text.toLowerCase();
+        const matches = Array.from(elements.panelContent.querySelectorAll('tr, li, h3, h4, p, .formula-row'))
+            .filter(node => node.textContent.toLowerCase().includes(wanted));
+        const target = matches.find(node => node.textContent.trim().toLowerCase().startsWith(wanted))
+            || matches.sort((a, b) => a.textContent.length - b.textContent.length)[0];
+        if (!target) return;
+
+        target.classList.add('theory-target');
+        const tabs = elements.infoPanel.querySelector('.panel-tabs');
+        elements.infoPanel.scrollTop += target.getBoundingClientRect().top
+            - elements.infoPanel.getBoundingClientRect().top - tabs.offsetHeight - 24;
+    }
+
     // ==================== PHÍM TẮT ====================
     function initKeyboard() {
         document.addEventListener('keydown', event => {
             const modalOpen = elements.exerciseModal.style.display === 'flex';
             const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName);
+
+            if (roadmap && roadmap.isOpen()) {
+                if (event.key === 'Escape') roadmap.close();
+                return;
+            }
 
             if (event.key === 'Escape') {
                 if (modalOpen) closeExerciseModal();
@@ -1390,6 +1443,7 @@
         initReferenceShortcuts();
         renderGrammarAtlasMindmap();
         initExerciseSystem();
+        initRoadmap();
         initKeyboard();
         renderMemoryBank();
         initIrregularVerbBank();
