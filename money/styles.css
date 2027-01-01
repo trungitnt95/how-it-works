@@ -185,39 +185,6 @@ main {
     margin: 0 auto;
 }
 
-/* ==================== CATEGORY FILTER ==================== */
-.category-filter {
-    order: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
-    background: rgba(255,255,255,0.03);
-    padding: 0.8rem;
-    border-radius: 10px;
-}
-
-.filter-label {
-    font-size: 0.85rem;
-    color: rgba(255,255,255,0.7);
-    margin-right: 0.5rem;
-}
-
-.filter-btn {
-    padding: 0.4rem 0.8rem;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 15px;
-    color: white;
-    font-size: 0.75rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.filter-btn:hover { background: rgba(255,255,255,0.2); }
-.filter-btn.active { background: #f39c12; color: #1a1a2e; border-color: #f39c12; }
-
 /* ==================== MERMAID FLOWCHARTS ==================== */
 .money-flow-section {
     margin-bottom: 1rem;
@@ -314,17 +281,8 @@ main {
     min-height: 560px;
 }
 
-.money-flow-mermaid.map {
-    min-height: 1400px;
-}
-
-.money-flow-mermaid.map svg {
-    max-width: none !important;
-}
-
 .system-map-section {
-    order: 3;
-    margin-top: 1.25rem;
+    order: 1;
 }
 
 .flowchart-explainer {
@@ -359,89 +317,10 @@ main {
     font-size: 0.82rem;
 }
 
-.flowchart-legend {
-    margin-top: 1rem;
-    padding: 0.9rem 1rem;
-    border-radius: 12px;
-    border: 1px solid rgba(116, 192, 252, 0.14);
-    background: rgba(9, 22, 38, 0.58);
-}
-
-.flowchart-legend-title {
-    margin-bottom: 0.65rem;
-    color: #74c0fc;
-    font-size: 0.88rem;
-    font-weight: 700;
-}
-
-.flowchart-legend-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem 0.95rem;
-}
-
-.flowchart-legend-item {
-    --legend-fill: #17345d;
-    --legend-stroke: #74c0fc;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 0.82rem;
-    line-height: 1.4;
-}
-
-.flowchart-legend-swatch {
-    width: 14px;
-    height: 14px;
-    border-radius: 4px;
-    background: var(--legend-fill);
-    border: 1px solid var(--legend-stroke);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-    flex: 0 0 auto;
-}
-
-.flowchart-legend-item.core {
-    --legend-fill: #214866;
-    --legend-stroke: #8fd3ff;
-}
-
-.flowchart-legend-item.finance {
-    --legend-fill: #6a3d1f;
-    --legend-stroke: #ffbf80;
-}
-
-.flowchart-legend-item.market {
-    --legend-fill: #2f5d3b;
-    --legend-stroke: #96f2a8;
-}
-
-.flowchart-legend-item.services {
-    --legend-fill: #5b3659;
-    --legend-stroke: #f0abfc;
-}
-
-.flowchart-legend-item.modern {
-    --legend-fill: #1f5560;
-    --legend-stroke: #7ce3ff;
-}
-
-/* ==================== DIAGRAM CONTAINER ==================== */
-.diagram-container {
-    order: 2;
-    position: relative;
-    width: 100%;
-    height: 830px;
-    background: rgba(255, 255, 255, 0.02);
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 1rem;
-    overflow: hidden;
-}
-
+/* ==================== STORY NARRATION ==================== */
 .story-narration {
     position: absolute;
-    top: 10px;
+    top: 70px;
     left: 50%;
     transform: translateX(-50%);
     background: rgba(243, 156, 18, 0.95);
@@ -457,105 +336,6 @@ main {
 }
 
 .story-narration.active { display: block; animation: fadeIn 0.5s ease; }
-
-/* ==================== NODE STYLES ==================== */
-.node {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 85px;
-    height: 85px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(5px);
-}
-
-.node:hover {
-    transform: scale(1.15);
-    z-index: 100;
-}
-
-.node.highlighted {
-    transform: scale(1.2);
-    z-index: 100;
-    animation: pulse-highlight 1s ease-in-out infinite;
-}
-
-.node.dimmed { opacity: 0.2; transform: scale(0.85); }
-.node.hidden { display: none; }
-
-@keyframes pulse-highlight {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); }
-    50% { box-shadow: 0 0 20px 10px rgba(243, 156, 18, 0.3); }
-}
-
-.node-number {
-    position: absolute;
-    top: -3px;
-    right: -3px;
-    background: #f39c12;
-    color: #1a1a2e;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.65rem;
-    font-weight: bold;
-}
-
-.node-icon { font-size: 1.6rem; margin-bottom: 0.2rem; }
-.node-label { font-size: 0.6rem; text-align: center; font-weight: 500; padding: 0 3px; }
-.node-hint { font-size: 0.5rem; color: rgba(255,255,255,0.5); text-align: center; }
-
-/* Node Positions - Grid Layout for 20 nodes */
-/* Row 1: Core financial system */
-.central-bank { top: 30px; left: 5%; }
-.commercial-bank { top: 30px; left: 20%; }
-.government { top: 30px; left: 35%; }
-.business { top: 30px; left: 50%; }
-.individual { top: 30px; left: 65%; }
-.foreign { top: 30px; left: 80%; }
-
-/* Row 2: Financial institutions */
-.stock-exchange { top: 180px; left: 8%; }
-.investment-fund { top: 180px; left: 25%; }
-.consumer-finance { top: 180px; left: 42%; }
-.shadow-banking { top: 180px; left: 59%; }
-
-/* Row 3: Markets */
-.bond-market { top: 330px; left: 8%; }
-.real-estate { top: 330px; left: 25%; }
-.commodity { top: 330px; left: 42%; }
-.forex { top: 330px; left: 59%; }
-
-/* Row 4: Services */
-.insurance { top: 480px; left: 8%; }
-.pension-fund { top: 480px; left: 25%; }
-.credit-rating { top: 480px; left: 42%; }
-
-/* Row 5: Modern */
-.fintech { top: 480px; left: 59%; }
-.crypto { top: 480px; left: 76%; }
-.startup { top: 330px; left: 76%; }
-
-/* Row 6: Economics + Gold */
-.labor-market { top: 630px; left: 20%; }
-.supply-chain { top: 630px; left: 50%; }
-.gold { top: 630px; left: 74%; }
-
-/* Node Colors by Category */
-.node[data-category="core"] { border-color: #f39c12; background: linear-gradient(135deg, rgba(243,156,18,0.2), rgba(230,126,34,0.2)); }
-.node[data-category="financial"] { border-color: #3498db; background: linear-gradient(135deg, rgba(52,152,219,0.2), rgba(41,128,185,0.2)); }
-.node[data-category="market"] { border-color: #2ecc71; background: linear-gradient(135deg, rgba(46,204,113,0.2), rgba(39,174,96,0.2)); }
-.node[data-category="services"] { border-color: #9b59b6; background: linear-gradient(135deg, rgba(155,89,182,0.2), rgba(142,68,173,0.2)); }
-.node[data-category="modern"] { border-color: #e74c3c; background: linear-gradient(135deg, rgba(231,76,60,0.2), rgba(192,57,43,0.2)); }
 
 /* ==================== MODALS ==================== */
 .modal-overlay,
@@ -1635,7 +1415,6 @@ footer {
 @media (max-width: 768px) {
     header { flex-direction: column; text-align: center; }
     .header-left { flex-direction: column; }
-    .diagram-container { height: 700px; }
     .money-flow-section { padding: 1rem; }
     .money-flow-intro { flex-direction: column; }
     .money-flow-mermaid {
@@ -1643,45 +1422,7 @@ footer {
         padding: 0.75rem;
     }
     .money-flow-mermaid.medium { min-height: 460px; }
-    .money-flow-mermaid.map { min-height: 1100px; }
-    
-    .node { width: 65px; height: 65px; }
-    .node-icon { font-size: 1.2rem; }
-    .node-label { font-size: 0.5rem; }
-    .node-hint { display: none; }
-    .node-number { width: 14px; height: 14px; font-size: 0.55rem; }
-    
-    /* Adjust positions for mobile */
-    .central-bank { top: 20px; left: 2%; }
-    .commercial-bank { top: 20px; left: 18%; }
-    .government { top: 20px; left: 34%; }
-    .business { top: 20px; left: 50%; }
-    .individual { top: 20px; left: 66%; }
-    .foreign { top: 20px; left: 82%; }
-    
-    .stock-exchange { top: 120px; left: 5%; }
-    .investment-fund { top: 120px; left: 28%; }
-    .consumer-finance { top: 120px; left: 51%; }
-    .shadow-banking { top: 120px; left: 74%; }
-    
-    .bond-market { top: 220px; left: 5%; }
-    .real-estate { top: 220px; left: 28%; }
-    .commodity { top: 220px; left: 51%; }
-    .forex { top: 220px; left: 74%; }
-    
-    .insurance { top: 320px; left: 5%; }
-    .pension-fund { top: 320px; left: 28%; }
-    .credit-rating { top: 320px; left: 51%; }
-    .fintech { top: 320px; left: 74%; }
-    
-    .crypto { top: 420px; left: 28%; }
-    .startup { top: 420px; left: 51%; }
-    
-    .labor-market { top: 520px; left: 18%; }
-    .supply-chain { top: 520px; left: 51%; }
-    .gold { top: 520px; left: 74%; }
-    
-    .category-filter { justify-content: center; }
+
     .scenario-list { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
     .quiz-options { grid-template-columns: 1fr; }
     .quiz-card { padding: 0.9rem; }
@@ -1728,14 +1469,6 @@ footer {
     .parallel-card-text {
         font-size: 0.85rem;
     }
-}
-
-/* ==================== ANIMATIONS ==================== */
-.node { animation: pulse 3s ease-in-out infinite; }
-
-@keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.15); }
-    50% { box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.08); }
 }
 
 /* ==================== COUNTRY SELECTOR ==================== */
@@ -2529,3 +2262,17 @@ footer {
 
 /* Ẩn tiêu đề trang trong thanh header cố định để đỡ chiếm không gian */
 header h1 { display: none !important; }
+
+/* ==================== CONCEPT GRAPH (graph.html) ==================== */
+.system-graph-frame { display: block; width: 100%; height: 720px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 15px; background: #0d1117; }
+.system-graph-open { display: inline-block; margin-top: 0.8rem; color: #74c0fc; }
+.modal-graph-link { margin-left: 0.5rem; color: #74c0fc; font-weight: 400; }
+.system-graph-wrap { position: relative; }
+.system-graph-foot { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; align-items: baseline; margin-top: 0.8rem; }
+.system-graph-foot .system-graph-open { margin-top: 0; }
+.system-graph-hint { color: rgba(255, 255, 255, 0.6); font-size: 0.82rem; }
+/* shorter on phones so there is page left to scroll with */
+@media (max-width: 768px) {
+    .system-graph-frame { height: 440px; }
+    .system-graph-hint { display: none; }
+}

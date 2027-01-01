@@ -3,6 +3,7 @@
 // duplicate or reversed duplicate links, orphan nodes, lesson ids that do not exist.
 //   node shared/validate-graph.js health
 //   node shared/validate-graph.js grammar
+//   node shared/validate-graph.js money
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -16,6 +17,13 @@ const TOPICS = {
         // lesson ids come from the lesson modules; graph-data.js itself is not one of them
         lessonFiles: ['body.js', 'lifestyle.js', 'illness.js', 'illness2.js', 'chronic.js', 'chronic2.js', 'groups.js', 'groups2.js', 'advanced.js', 'advanced2.js'],
         lessons: sandbox => (sandbox.window.HEALTH_TOPICS || []).map(t => t.id)
+    },
+    money: {
+        dir: 'money/modules',
+        data: 'graph-data.js',
+        names: { cats: 'moneyGraphCategories', types: 'moneyGraphLinkTypes', stages: 'moneyGraphStages', data: 'moneyGraphData' },
+        lessonFiles: ['components.js'],
+        lessons: sandbox => vm.runInContext('Object.keys(componentData)', sandbox)
     },
     grammar: {
         dir: 'english-grammar/modules',

@@ -33,7 +33,36 @@ const simulatorModal = document.getElementById('simulatorModal');
 const quizModal = document.getElementById('quizModal');
 const theoryModal = document.getElementById('theoryModal');
 const storyNarration = document.getElementById('storyNarration');
-const nodes = document.querySelectorAll('.node');
+const graphFrame = document.getElementById('moneyGraphFrame');
+
+// ==================== GRAPH (graph.html in an iframe) ====================
+let highlightedComponents = [];
+
+// Spotlight the components a scenario step is about; an empty list clears it
+function highlightComponents(ids) {
+    highlightedComponents = ids;
+    try {
+        graphFrame.contentWindow.moneyGraph?.highlight(ids);
+    } catch {
+        // opened from disk (file://) the frame is cross-origin; the narration text still works
+    }
+}
+
+function connectGraphFrame() {
+    const doc = graphFrame.contentDocument;
+    if (!doc || graphFrame.contentWindow.location.href === 'about:blank') return;
+    // open lessons in this page's modal instead of reloading the page
+    doc.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href*="component="]');
+        const id = link && new URL(link.href).searchParams.get('component');
+        if (!id || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        showComponentModal(id);
+    });
+    if (highlightedComponents.length) highlightComponents(highlightedComponents);
+}
+graphFrame.addEventListener('load', connectGraphFrame);
+if (graphFrame.contentDocument?.readyState === 'complete') connectGraphFrame();
 
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', () => {
@@ -49,6 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSimulators();
     renderQuiz();
     renderTheory();
+
+    // money.html?component=<id> (used by graph.html) opens that component straight away
+    const linkedComponent = new URLSearchParams(location.search).get('component');
+    if (linkedComponent && Object.hasOwn(componentData, linkedComponent)) {
+        levelOverlay.classList.add('hidden');
+        showComponentModal(linkedComponent);
+    }
 });
 
 function setupEventListeners() {
@@ -68,20 +104,6 @@ function setupEventListeners() {
     document.getElementById('quizBtn').addEventListener('click', () => quizModal.classList.add('active'));
     document.getElementById('simulatorBtn').addEventListener('click', () => simulatorModal.classList.add('active'));
     document.getElementById('theoryBtn').addEventListener('click', () => theoryModal.classList.add('active'));
-
-    // Category filter
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            filterNodes(btn.dataset.category);
-        });
-    });
-
-    // Nodes click
-    nodes.forEach(node => {
-        node.addEventListener('click', () => showComponentModal(node.dataset.component));
-    });
 
     // Close modals
     document.getElementById('closeModal').addEventListener('click', closeModal);
@@ -1782,16 +1804,6 @@ function updateLevelBadge() {
 }
 
 // ==================== FILTER ====================
-function filterNodes(category) {
-    nodes.forEach(node => {
-        if (category === 'all' || node.dataset.category === category) {
-            node.classList.remove('hidden');
-        } else {
-            node.classList.add('hidden');
-        }
-    });
-}
-
 function filterScenarios(cat) {
     currentScenarioCategory = cat;
     renderScenarios();
@@ -1889,6 +1901,7 @@ function showComponentModal(componentId) {
 
     document.getElementById('modalIcon').textContent = data.icon;
     document.getElementById('modalTitle').textContent = data.title;
+    document.getElementById('modalGraphLink').href = `graph.html?node=${encodeURIComponent(componentId)}`;
     
     document.querySelector('[data-content="simple"]').innerHTML = buildTabContent(componentId, 'simple', data.simple);
     document.querySelector('[data-content="detail"]').innerHTML = buildTabContent(componentId, 'detail', data.detail);
@@ -1984,18 +1997,14 @@ function playScenarioStep() {
     
     document.getElementById('storyText').textContent = text;
 
-    nodes.forEach(node => {
-        node.classList.remove('highlighted', 'dimmed');
-        if (node.dataset.component === step.node) node.classList.add('highlighted');
-        else node.classList.add('dimmed');
-    });
+    highlightComponents([step.node]);
 
     setTimeout(() => { currentScenarioStep++; playScenarioStep(); }, step.autoAdvanceMs || 3500);
 }
 
 function endScenario() {
     storyNarration.classList.remove('active');
-    nodes.forEach(node => node.classList.remove('highlighted', 'dimmed'));
+    highlightComponents([]);
     currentScenario = null;
 }
 
@@ -2079,7 +2088,7 @@ function closeScenarioPlayer() {
     currentScenarioStep = 0;
     
     storyNarration.classList.remove('active');
-    nodes.forEach(node => node.classList.remove('highlighted', 'dimmed'));
+    highlightComponents([]);
 }
 
 function updatePlayerUI() {
@@ -2251,11 +2260,7 @@ function playQueueStep() {
     document.getElementById('storyText').textContent = step.text;
     
     // Highlight node
-    nodes.forEach(node => {
-        node.classList.remove('highlighted', 'dimmed');
-        if (node.dataset.component === step.node) node.classList.add('highlighted');
-        else node.classList.add('dimmed');
-    });
+    highlightComponents([step.node]);
     
     // Auto-advance after delay
     setTimeout(() => {
@@ -2409,11 +2414,7 @@ function prevPlayerStep() {
         const step = current.steps[currentScenarioStep];
         document.getElementById('storyText').textContent = step.text;
         
-        nodes.forEach(node => {
-            node.classList.remove('highlighted', 'dimmed');
-            if (node.dataset.component === step.node) node.classList.add('highlighted');
-            else node.classList.add('dimmed');
-        });
+        highlightComponents([step.node]);
     }
 }
 
@@ -2426,11 +2427,7 @@ function nextPlayerStep() {
         const step = current.steps[currentScenarioStep];
         document.getElementById('storyText').textContent = step.text;
         
-        nodes.forEach(node => {
-            node.classList.remove('highlighted', 'dimmed');
-            if (node.dataset.component === step.node) node.classList.add('highlighted');
-            else node.classList.add('dimmed');
-        });
+        highlightComponents([step.node]);
     } else if (currentQueueIndex < scenarioQueue.length - 1) {
         currentQueueIndex++;
         playCurrentQueueScenario();
@@ -2466,7 +2463,7 @@ function finishAllScenarios() {
     }
     
     storyNarration.classList.remove('active');
-    nodes.forEach(node => node.classList.remove('highlighted', 'dimmed'));
+    highlightComponents([]);
     
     // Mark all as complete in queue
     renderQueueList();
@@ -2515,7 +2512,7 @@ function closeParallelPlayer() {
     parallelStep = 0;
     
     storyNarration.classList.remove('active');
-    nodes.forEach(node => node.classList.remove('highlighted', 'dimmed'));
+    highlightComponents([]);
 }
 
 function renderParallelGrid() {
@@ -2633,15 +2630,7 @@ function highlightParallelNodes() {
         }
     });
     
-    // Highlight/dim nodes
-    nodes.forEach(node => {
-        node.classList.remove('highlighted', 'dimmed');
-        if (activeNodes.has(node.dataset.component)) {
-            node.classList.add('highlighted');
-        } else if (activeNodes.size > 0) {
-            node.classList.add('dimmed');
-        }
-    });
+    highlightComponents([...activeNodes]);
 }
 
 function renderParallelLegend() {
@@ -2920,7 +2909,7 @@ function finishParallelScenarios() {
         }
     }
     
-    nodes.forEach(node => node.classList.remove('highlighted', 'dimmed'));
+    highlightComponents([]);
     
     // Update grid to show all completed
     renderParallelGrid();
