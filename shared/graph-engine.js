@@ -1,4 +1,4 @@
-// Shared concept-graph engine (D3 force layout) used by english-grammar/graph.html and health/graph.html.
+// Shared concept-graph engine (D3 force layout) used by english-grammar/graph.html, health/graph.html and money/graph.html.
 // Page contract: element ids graph, graphPanel, graphCount, graphLegend, graphSearchBar, graphSearch, graphSearchBtn,
 // graphHelpBtn, graphStage, graphDepth, graphDepthVal, graphReset (see graph.html of either topic) and d3 v7 loaded first.
 //
@@ -14,7 +14,9 @@
 //   depth: hops shown around a selected node by default (2); layout: { charge, distance, linkStrength, collide, anchor };
 //   anchors: { group: [x, y] } or (node) => [x, y] pulls nodes towards their own spot so a large graph reads as clusters
 //   evidence: { key: { label, mark } }
-// })
+//   settled: true computes the layout before the first paint, so the view fits at once and ?node= links land on the node
+//   embedded: true leaves the plain mouse wheel to the host page; ctrl/cmd + wheel (and pinch) zooms
+// }) -> { highlight(ids) }   spotlights these nodes, [] clears it
 (function () {
     const DEFAULT_TEXT = {
         unit: 'khái niệm',
@@ -114,13 +116,14 @@
             .force('y', anchors ? d3.forceY(d => anchorOf(d, 1)).strength(layout.anchor) : d3.forceY().strength(0.09))
             .on('tick', ticked);
 
-        // with reduced motion, settle the layout up front instead of animating it
+        // with reduced motion (or cfg.settled), settle the layout up front instead of animating it
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion) { sim.stop(); sim.tick(300); ticked(); }
+        if (reduceMotion || cfg.settled) { sim.stop(); sim.tick(300); ticked(); }
 
         // zoom / pan, centred on the origin
         let userMoved = false;
         const zoom = d3.zoom().scaleExtent([0.3, 4]).on('zoom', e => { layer.attr('transform', e.transform); if (e.sourceEvent) userMoved = true; });
+        if (cfg.embedded) zoom.filter(e => !e.button && (e.type === 'wheel' ? e.ctrlKey || e.metaKey : !e.ctrlKey));
         svg.call(zoom).on('dblclick.zoom', null);
         // centre and scale the whole graph into the viewport (called again once the layout has settled)
         function resetView(subset) {
@@ -143,7 +146,7 @@
             .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
 
         // state
-        let selected = null, hovered = null, query = '', helpOpen = false, stage = '';
+        let selected = null, hovered = null, query = '', helpOpen = false, stage = '', spot = null;
         const hiddenCats = new Set(), hiddenTypes = new Set();
         const defaultDepth = cfg.depth || 2;
         let depth = defaultDepth;   // hops shown around a chosen node (5 = everything)
@@ -175,12 +178,12 @@
 
             nodeSel
                 .classed('hidden', d => !vis.has(d.id))
-                .classed('dim', d => (near && !near.has(d.id)) || (matches && !matches.has(d.id)) || (stageNodes && !stageNodes.has(d.id)))
-                .classed('sel', d => d.id === selected)
+                .classed('dim', d => (spot && !spot.has(d.id)) || (near && !near.has(d.id)) || (matches && !matches.has(d.id)) || (stageNodes && !stageNodes.has(d.id)))
+                .classed('sel', d => d.id === selected || (!!spot && spot.has(d.id)))
                 .classed('match', d => !!matches && matches.has(d.id));
             linkSel
                 .classed('hidden', d => !vis.has(d.source.id) || !vis.has(d.target.id) || hiddenTypes.has(d.type))
-                .classed('dim', d => (near && !isEnd(d, focus)) || !!matches || (stageNodes && !(stageNodes.has(d.source.id) && stageNodes.has(d.target.id))))
+                .classed('dim', d => (spot && !(spot.has(d.source.id) && spot.has(d.target.id))) || (near && !isEnd(d, focus)) || !!matches || (stageNodes && !(stageNodes.has(d.source.id) && stageNodes.has(d.target.id))))
                 .classed('hl', d => focus && isEnd(d, focus));
             elabelSel.classed('hidden', d => !(focus && isEnd(d, focus) && vis.has(d.source.id) && vis.has(d.target.id) && !hiddenTypes.has(d.type)));
             const shown = links.filter(l => vis.has(l.source.id) && vis.has(l.target.id) && !hiddenTypes.has(l.type)).length;
@@ -290,7 +293,16 @@
             panel.querySelector('.g-close').addEventListener('click', () => select(n.id));
         }
 
+        // driven by the host page (e.g. a scenario player); choosing a node by hand ends it
+        function highlight(ids) {
+            const known = (ids || []).filter(id => byId.has(id));
+            spot = known.length ? new Set(known) : null;
+            if (spot) { selected = null; helpOpen = false; renderPanel(); }
+            render();
+        }
+
         function select(id) {
+            spot = null;
             selected = selected === id ? null : id;
             if (selected) helpOpen = false;
             renderPanel();
@@ -390,6 +402,8 @@
         const params = new URLSearchParams(location.search);
         if (params.get('stage') && roadmap.some(st => st.id === params.get('stage'))) setStage(params.get('stage'));
         if (params.get('node') && byId.has(params.get('node'))) select(params.get('node'));
+
+        return { highlight };
     }
 
     window.KnowledgeGraph = { init };
